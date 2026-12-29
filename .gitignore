@@ -221,3 +221,7 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Pinard : base SQLite et sauvegardes (dossier db/ versionné, contenu ignoré)
+db/*
+!db/.gitkeep
