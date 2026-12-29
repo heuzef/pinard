@@ -7,7 +7,7 @@ pkgs.mkShell {
     (pkgs.python313.withPackages (ps: with ps; [
       pip
       ## requirements.txt here : ##
-      django
+      django_5_2 # Django 5.2 LTS
       gunicorn
       weasyprint
       pillow
