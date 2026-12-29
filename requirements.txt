@@ -1,5 +1,5 @@
-Django
+django
 gunicorn
 weasyprint
-Pillow
+pillow
 python-dotenv
