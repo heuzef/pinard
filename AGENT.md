@@ -14,7 +14,7 @@ Suivi projet : Maintenir le README.md avant chaque push
 
 ## Stack
 - Python 3.12+, Django 5.2 (LTS)
-- SQLite, seule base de données (fichier hors du dépôt)
+- SQLite, seule base de données (dossier `db/` du dépôt, contenu ignoré par git, avec les sauvegardes)
 - Templates Django, pas de framework JS
 - CSS léger sans build (Pico.css)
 - PDF : WeasyPrint

@@ -11,7 +11,7 @@ Production : https://pinard.heuzef.com
 ## Stack
 
 - Python 3.12+, Django 5.2 (LTS)
-- SQLite (fichier de base hors du dépôt)
+- SQLite (dans `db/`, contenu ignoré par git)
 - Templates Django, CSS léger sans build ([Pico.css](https://picocss.com/))
 - PDF : [WeasyPrint](https://weasyprint.org/)
 - Gunicorn derrière un reverse proxy Caddy (HTTPS géré par Caddy)
@@ -35,7 +35,7 @@ sudo apt install -y \
 
 ## Feuille de route
 
-- [ ] Projet Django initialisé
+- [x] Projet Django initialisé
 - [ ] Modèles `Bouteille` et `Mouvement` + admin
 - [ ] Galerie publique + filtres (couleur, millésime, domaine, prix)
 - [ ] Mot de passe galerie (`ReglagesGalerie`, 15 tentatives max)

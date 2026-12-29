@@ -1,4 +1,4 @@
-#!/nix/store/d9813i38ci56mx35701n6yhq5v19q2gz-python3-3.13.18/bin/python
+#!/usr/bin/env python3
 """Django's command-line utility for administrative tasks."""
 import os
 import sys
