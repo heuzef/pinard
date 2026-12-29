@@ -7,10 +7,10 @@ pkgs.mkShell {
     (pkgs.python313.withPackages (ps: with ps; [
       pip
       ## requirements.txt here : ##
-      Django
+      django
       gunicorn
       weasyprint
-      Pillow
+      pillow
       python-dotenv
       #############################
     ]))
