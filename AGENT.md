@@ -53,7 +53,7 @@ Ne pas ajouter Redis, Celery, PostgreSQL ou Docker sans demande explicite.
 - Regroupement par couleur puis domaine
 - Fichier : `cave-heuzef-hongli-AAAA-MM-JJ.pdf`. Mêmes règles d'accès que la galerie.
 
-## Dépendances système Debian (deploy/apt-packages.txt)
+## Dépendances système Debian : voir README.md
 
 ## Conventions
 - Noms et commentaires en français.
