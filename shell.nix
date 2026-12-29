@@ -4,7 +4,8 @@ let
 in
 pkgs.mkShell {
   packages = [
-    (pkgs.python313.withPackages (ps: with ps; [
+    # Même version mineure de Python que la production (Ubuntu 24.04)
+    (pkgs.python312.withPackages (ps: with ps; [
       pip
       ## requirements.txt here : ##
       django_5_2 # Django 5.2 LTS

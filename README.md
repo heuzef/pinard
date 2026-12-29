@@ -18,7 +18,7 @@ Production : https://pinard.heuzef.com
 
 ## Déploiement
 
-Paquets système Debian nécessaires sur le serveur :
+Serveur : Ubuntu 24.04 LTS (Python 3.12). Paquets système nécessaires :
 
 ```sh
 sudo apt install -y \
