@@ -18,7 +18,6 @@ pkgs.mkShell {
 
   shellHook = ''
     export LD_LIBRARY_PATH="${pkgs.stdenv.cc.cc.lib.outPath}/lib:${pkgs.pythonManylinuxPackages.manylinux2014Package}/lib:$LD_LIBRARY_PATH";
-    echo "Environnement prêt !"
-    django-admin runserver
+    echo "Environnement prêt ! Pour démarrer le serveur : django-admin runserver"
   '';
 }
