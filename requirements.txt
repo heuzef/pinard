@@ -1,0 +1,5 @@
+Django
+gunicorn
+weasyprint
+Pillow
+python-dotenv
