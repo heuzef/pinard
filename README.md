@@ -90,7 +90,6 @@ Commandes utiles : `systemctl --user status pinard`, `journalctl --user -u pinar
 
 **Données** :
 
-- [ ] Sauvegarder aussi `media/` (photos) avant chaque déploiement, dès l'étape des modèles.
 - [ ] Copier régulièrement les sauvegardes de `db/` vers une autre machine (elles sont aujourd'hui sur le même disque que la base).
 
 **Divers** :
