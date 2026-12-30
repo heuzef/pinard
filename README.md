@@ -86,7 +86,7 @@ Commandes utiles : `systemctl --user status pinard`, `journalctl --user -u pinar
 
 - [ ] Ajouter une étape de vérification avant le déploiement dans le workflow (`check`, `makemigrations --check`, `test`) : ne déployer que si elle réussit.
 - [ ] Figer la version de `appleboy/ssh-action` (tag ou hash de commit) au lieu de `@master`.
-- [ ] Empêcher deux déploiements simultanés (`concurrency:` dans le workflow).
+- [x] Empêcher deux déploiements simultanés (`concurrency:` dans le workflow).
 
 **Données** :
 

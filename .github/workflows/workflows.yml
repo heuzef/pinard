@@ -4,6 +4,12 @@ on:
   push:
     branches:
       - main
+# Un seul déploiement à la fois : un nouveau push attend la fin du déploiement en cours
+# (sans l'interrompre, pour ne pas couper un migrate). En attente, seul le plus récent
+# est gardé : le script fait un git pull, il déploie donc toujours le dernier état de main.
+concurrency:
+  group: deploiement-production
+  cancel-in-progress: false
 jobs:
   execute:
     name: Update
