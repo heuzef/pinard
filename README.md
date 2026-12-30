@@ -1,5 +1,7 @@
-# pinard
+[![.github/workflows/workflows.yml](https://github.com/heuzef/pinard/actions/workflows/workflows.yml/badge.svg)](https://github.com/heuzef/pinard/actions/workflows/workflows.yml)
 
+# pinard
+On 
 Application web personnelle de gestion d'une cave à vin.
 
 - **Stock privé** : le propriétaire gère ses bouteilles et leurs mouvements (entrées, sorties) depuis l'admin Django.
