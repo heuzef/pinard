@@ -36,12 +36,12 @@ Ne pas ajouter Redis, Celery, PostgreSQL ou Docker sans demande explicite.
 
 ### Stock (privé)
 - Accès propriétaire via l'auth Django, admin Django personnalisé.
-- Modèle `Bouteille` : domaine, nom, couleur, millesime, quantite, prix, notes, photo, photo_contre_etiquette, visible_galerie.
+- Modèle `Bouteille` : categorie (vin, bière, cidre, eau-de-vie, liqueur, autre), domaine (ou producteur), nom, couleur (obligatoire pour le vin et la bière, vide sinon), millesime, degre, quantite, prix, notes, photo, photo_contre_etiquette, visible_galerie.
 - Modèle `Mouvement` : entree/sortie, date, quantite, commentaire.
 
 ### Galerie publique
 - Liste des bouteilles visibles et en stock, en cartes avec photo et photo_contre_etiquette
-- Filtres : couleur, millesime, domaine, prix.
+- Filtres : categorie, couleur, millesime, domaine, prix.
 - Mot de passe optionnel :
   - Activable dans l'admin (singleton `ReglagesGalerie`).
   - Stocké haché, accès mémorisé en session.
@@ -50,7 +50,7 @@ Ne pas ajouter Redis, Celery, PostgreSQL ou Docker sans demande explicite.
 ### Export PDF
 - Bouton sur la galerie pour exporter la galerie visible avec en en-tête des pages une date d'export
 - En-tête : Cave de Heuzef et Hongli + Date et heure de génération + N° de téléphone : 0631326654
-- Regroupement par couleur puis domaine
+- Regroupement par catégorie, puis couleur, puis domaine
 - Fichier : `cave-heuzef-hongli-AAAA-MM-JJ.pdf`. Mêmes règles d'accès que la galerie.
 
 ## Dépendances système Debian : voir README.md

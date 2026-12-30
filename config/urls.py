@@ -14,9 +14,15 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
+from django.conf import settings
+from django.conf.urls.static import static
 from django.contrib import admin
 from django.urls import path
 
 urlpatterns = [
     path('admin/', admin.site.urls),
 ]
+
+# En développement uniquement, Django sert les photos envoyées depuis l'admin.
+# En production (DEBUG=False), static() ne renvoie rien : Caddy s'en charge.
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
