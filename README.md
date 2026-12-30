@@ -33,6 +33,35 @@ sudo apt install -y \
   fonts-dejavu-core
 ```
 
+### Mise en production du serveur
+
+En tant que `heuzef` :
+
+```sh
+cd ~/GIT/pinard && git pull
+
+# Environnement Python du projet
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+
+# Configuration de production : nouvelle clé secrète, DJANGO_DEBUG=False,
+# DJANGO_ALLOWED_HOSTS=pinard.heuzef.com, DJANGO_CSRF_TRUSTED_ORIGINS=https://pinard.heuzef.com
+cp .env.example .env && nano .env
+
+# Service Gunicorn : lien vers le fichier du dépôt, puis activation
+mkdir -p ~/.config/systemd/user
+ln -s ~/GIT/pinard/deploy/pinard.service ~/.config/systemd/user/pinard.service
+sudo loginctl enable-linger heuzef   # démarre les services de heuzef au boot, sans session ouverte
+systemctl --user daemon-reload
+systemctl --user enable --now pinard
+
+# Base, fichiers statiques et compte administrateur
+./deploy/deploy_django.sh
+.venv/bin/python manage.py createsuperuser
+```
+
+Commandes utiles : `systemctl --user status pinard`, `journalctl --user -u pinard -f`.
+
 ## Feuille de route
 
 - [x] Projet Django initialisé

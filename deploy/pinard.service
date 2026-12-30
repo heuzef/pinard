@@ -1,0 +1,17 @@
+# Service systemd utilisateur : lance Gunicorn pour pinard
+# %h = dossier personnel de l'utilisateur
+
+[Unit]
+Description=Pinard (Gunicorn)
+After=network-online.target
+
+[Service]
+WorkingDirectory=%h/GIT/pinard
+# 172.17.0.1 = adresse du serveur sur le réseau Docker (host.docker.internal vu depuis Caddy)
+ExecStart=%h/GIT/pinard/.venv/bin/gunicorn config.wsgi:application --bind 172.17.0.1:8000 --workers 2
+# Redémarre en cas de plantage, et au boot tant que Docker n'a pas encore créé 172.17.0.1
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target

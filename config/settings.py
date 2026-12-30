@@ -36,6 +36,10 @@ DEBUG = os.environ.get("DJANGO_DEBUG") == "True"
 # Noms de domaine autorisés, séparés par des virgules
 ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(",") if h]
 
+# Origines autorisées à envoyer des formulaires (connexion admin…), avec le schéma :
+# nécessaire en production car le HTTPS est terminé avant Django
+CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o]
+
 
 # Application definition
 
@@ -125,6 +129,12 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/5.2/howto/static-files/
 
 STATIC_URL = 'static/'
+# Dossier où collectstatic rassemble les fichiers statiques, servi par Caddy
+STATIC_ROOT = BASE_DIR / 'static'
+
+# Fichiers envoyés depuis l'admin (photos des bouteilles), servis par Caddy
+MEDIA_URL = 'media/'
+MEDIA_ROOT = BASE_DIR / 'media'
 
 # Default primary key field type
 # https://docs.djangoproject.com/en/5.2/ref/settings/#default-auto-field

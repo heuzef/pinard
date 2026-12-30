@@ -225,3 +225,7 @@ __marimo__/
 # Pinard : base SQLite et sauvegardes (dossier db/ versionné, contenu ignoré)
 db/*
 !db/.gitkeep
+
+# Pinard : fichiers générés par collectstatic et photos envoyées (servis par Caddy)
+/static/
+/media/
