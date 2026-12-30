@@ -67,7 +67,7 @@ Commandes utiles : `systemctl --user status pinard`, `journalctl --user -u pinar
 ## Feuille de route
 
 - [x] Projet Django initialisé
-- [ ] Modèles `Bouteille` et `Mouvement` + admin
+- [x] Modèles `Bouteille` et `Mouvement` + admin
 - [ ] Galerie publique + filtres (catégorie, couleur, millésime, domaine, prix)
 - [ ] Mot de passe galerie (`ReglagesGalerie`, 15 tentatives max)
 - [ ] Export PDF

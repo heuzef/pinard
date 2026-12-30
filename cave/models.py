@@ -1,6 +1,8 @@
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
+from django.db.models import Q, Sum
+from django.utils import timezone
 
 
 class Bouteille(models.Model):
@@ -90,3 +92,47 @@ class Bouteille(models.Model):
             raise ValidationError(
                 {"couleur": f"Choisir une couleur de {self.get_categorie_display().lower()}."}
             )
+
+    def recalculer_quantite(self):
+        """Met à jour le champ quantite à partir de l'historique : entrées moins sorties."""
+        # Une seule requête SQL : deux sommes filtrées, None s'il n'y a aucun mouvement
+        totaux = self.mouvements.aggregate(
+            entrees=Sum("quantite", filter=Q(type=Mouvement.Type.ENTREE)),
+            sorties=Sum("quantite", filter=Q(type=Mouvement.Type.SORTIE)),
+        )
+        self.quantite = (totaux["entrees"] or 0) - (totaux["sorties"] or 0)
+        # update_fields : n'écrit que cette colonne en base
+        self.save(update_fields=["quantite"])
+
+
+class Mouvement(models.Model):
+    """Une entrée ou une sortie de bouteilles ; le stock de la bouteille en découle.
+
+    Les mouvements se saisissent depuis la fiche de la bouteille dans l'admin :
+    c'est là que le stock est vérifié puis recalculé (voir cave/admin.py).
+    """
+
+    class Type(models.TextChoices):
+        ENTREE = "entree", "Entrée"
+        SORTIE = "sortie", "Sortie"
+
+    # related_name : depuis une bouteille, ses mouvements sont dans bouteille.mouvements
+    # CASCADE : supprimer une bouteille supprime aussi son historique
+    bouteille = models.ForeignKey(
+        Bouteille, on_delete=models.CASCADE, related_name="mouvements", verbose_name="bouteille"
+    )
+    type = models.CharField("type", max_length=10, choices=Type.choices)
+    # timezone.localdate sans parenthèses : Django l'appelle à chaque création,
+    # avec parenthèses la date serait figée au démarrage du serveur
+    date = models.DateField("date", default=timezone.localdate)
+    quantite = models.PositiveIntegerField("quantité", validators=[MinValueValidator(1)])
+    commentaire = models.CharField("commentaire", max_length=200, blank=True)
+
+    class Meta:
+        verbose_name = "mouvement"
+        verbose_name_plural = "mouvements"
+        # Les plus récents d'abord
+        ordering = ["-date", "-id"]
+
+    def __str__(self):
+        return f"{self.get_type_display()} de {self.quantite} – {self.bouteille}"
