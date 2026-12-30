@@ -35,9 +35,9 @@ sudo apt install -y \
 
 ### Mise en production du serveur
 
-En tant que `heuzef` :
-
 ```sh
+su heuzef
+export XDG_RUNTIME_DIR=/run/user/$(id -u) # Requis, si la connexion est effectuée via `su heuzef`
 cd ~/GIT/pinard && git pull
 
 # Environnement Python du projet
@@ -69,7 +69,7 @@ Commandes utiles : `systemctl --user status pinard`, `journalctl --user -u pinar
 - [ ] Galerie publique + filtres (couleur, millésime, domaine, prix)
 - [ ] Mot de passe galerie (`ReglagesGalerie`, 15 tentatives max)
 - [ ] Export PDF
-- [ ] Déploiement Gunicorn + sauvegarde de la base avant déploiement
+- [x] Déploiement Gunicorn + sauvegarde de la base avant déploiement
 - [ ] Tests
 
 ## Licence
