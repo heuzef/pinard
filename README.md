@@ -88,14 +88,10 @@ Commandes utiles : `systemctl --user status pinard`, `journalctl --user -u pinar
 - [ ] Figer la version de `appleboy/ssh-action` (tag ou hash de commit) au lieu de `@master`.
 - [x] Empêcher deux déploiements simultanés (`concurrency:` dans le workflow).
 
-**Données** :
-
-- [ ] Copier régulièrement les sauvegardes de `db/` vers une autre machine (elles sont aujourd'hui sur le même disque que la base).
-
 **Divers** :
 
 - [ ] Reprendre le script analytics de `index.html` dans le template de base Django, puis supprimer `index.html` (étape galerie).
-- [ ] Ne jamais réutiliser la clé secrète générée par `startproject` : elle figure dans l'historique git (commit `827d507`).
+- [x] Ne jamais réutiliser la clé secrète générée par `startproject` : elle figure dans l'historique git (commit `827d507`).
 
 ## Licence
 
