@@ -1,0 +1,31 @@
+/* Styles propres à la cave, en complément de Pico.css */
+
+/* Grille de cartes : autant de colonnes (18rem minimum) que la largeur de l'écran le permet */
+.galerie {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr));
+  gap: var(--pico-spacing);
+}
+
+/* Pico ajoute une marge sous chaque article : inutile dans une grille */
+.galerie article {
+  margin: 0;
+}
+
+/* Étiquette et contre-étiquette côte à côte, recadrées au même format */
+.photos {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: var(--pico-spacing);
+}
+
+.photos a {
+  flex: 1;
+}
+
+.photos img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: var(--pico-border-radius);
+}

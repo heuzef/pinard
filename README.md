@@ -90,7 +90,7 @@ Commandes utiles : `systemctl --user status pinard`, `journalctl --user -u pinar
 
 **Divers** :
 
-- [ ] Reprendre le script analytics de `index.html` dans le template de base Django, puis supprimer `index.html` (étape galerie).
+- [x] Reprendre le script analytics de `index.html` dans le template de base Django, puis supprimer `index.html` (étape galerie).
 - [x] Ne jamais réutiliser la clé secrète générée par `startproject` : elle figure dans l'historique git (commit `827d507`).
 
 ## Licence

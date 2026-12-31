@@ -1,0 +1,22 @@
+{% load static %}<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block titre %}Cave de Heuzef et Hongli{% endblock %}</title>
+  <link rel="stylesheet" href="{% static 'cave/css/pico.min.css' %}">
+  <link rel="stylesheet" href="{% static 'cave/css/cave.css' %}">
+  <!-- Statistiques de visite ; data-domains : ne compte que les visites du site de production -->
+  <script defer src="https://analytics.heuzef.com/script.js" data-website-id="d61fb237-e630-49af-bb82-9f5aec4843a6" data-domains="pinard.heuzef.com"></script>
+</head>
+<body>
+  <header class="container">
+    <nav>
+      <ul><li><a href="{% url 'cave:galerie' %}"><strong>Cave de Heuzef et Hongli</strong></a></li></ul>
+    </nav>
+  </header>
+  <main class="container">
+    {% block contenu %}{% endblock %}
+  </main>
+</body>
+</html>

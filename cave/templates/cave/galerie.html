@@ -1,0 +1,42 @@
+{% extends "cave/base.html" %}
+
+{% block contenu %}
+<h1>La cave</h1>
+
+<div class="galerie">
+  {% for bouteille in bouteilles %}
+  <article>
+    {% if bouteille.photo or bouteille.photo_contre_etiquette %}
+    <div class="photos">
+      {# Un clic ouvre la photo d'origine ; loading="lazy" : chargée seulement à l'approche de l'écran #}
+      {% if bouteille.photo %}
+      <a href="{{ bouteille.photo.url }}" target="_blank">
+        <img src="{{ bouteille.photo.url }}" alt="Étiquette : {{ bouteille }}" loading="lazy">
+      </a>
+      {% endif %}
+      {% if bouteille.photo_contre_etiquette %}
+      <a href="{{ bouteille.photo_contre_etiquette.url }}" target="_blank">
+        <img src="{{ bouteille.photo_contre_etiquette.url }}" alt="Contre-étiquette : {{ bouteille }}" loading="lazy">
+      </a>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <hgroup>
+      <h2>{{ bouteille.domaine }}</h2>
+      <p>{{ bouteille.nom }}{% if bouteille.millesime %} {{ bouteille.millesime }}{% endif %}</p>
+    </hgroup>
+
+    {# Les notes sont privées : jamais affichées ici #}
+    <ul>
+      <li>{{ bouteille.get_categorie_display }}{% if bouteille.couleur %} · {{ bouteille.get_couleur_display }}{% endif %}</li>
+      {% if bouteille.degre %}<li>{{ bouteille.degre }} % vol.</li>{% endif %}
+      {% if bouteille.prix %}<li>{{ bouteille.prix }} €</li>{% endif %}
+      <li>{{ bouteille.quantite }} bouteille{{ bouteille.quantite|pluralize }}</li>
+    </ul>
+  </article>
+  {% empty %}
+  <p>Aucune bouteille à afficher pour le moment.</p>
+  {% endfor %}
+</div>
+{% endblock %}
