@@ -16,7 +16,7 @@ CLE_SESSION = "acces_galerie"
 
 # Au-delà de TENTATIVES_MAX mots de passe incorrects en DUREE_BLOCAGE, une adresse IP
 # est bloquée ; chaque échec compte pendant DUREE_BLOCAGE puis expire (fenêtre glissante)
-TENTATIVES_MAX = 15
+TENTATIVES_MAX = 10
 DUREE_BLOCAGE = timedelta(hours=1)
 
 

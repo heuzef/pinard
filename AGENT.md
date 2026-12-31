@@ -45,7 +45,7 @@ Ne pas ajouter Redis, Celery, PostgreSQL ou Docker sans demande explicite.
 - Mot de passe optionnel :
   - Activable dans l'admin (singleton `ReglagesGalerie`).
   - Stocké haché, accès mémorisé en session.
-  - Limiter à 15 tentatives.
+  - Limiter à 10 tentatives.
 
 ### Export PDF
 - Bouton sur la galerie pour exporter la galerie visible avec en en-tête des pages une date d'export
