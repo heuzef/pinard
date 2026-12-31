@@ -78,7 +78,7 @@ Commandes utiles : `systemctl --user status pinard`, `journalctl --user -u pinar
 
 **Sécurité HTTPS** (avertissements de `python manage.py check --deploy` en production) :
 
-- [ ] `SESSION_COOKIE_SECURE` et `CSRF_COOKIE_SECURE` (W012, W016) : à activer en production (`True` quand `DEBUG=False`), les cookies ne circuleront alors qu'en HTTPS.
+- [x] `SESSION_COOKIE_SECURE` et `CSRF_COOKIE_SECURE` (W012, W016) : à activer en production (`True` quand `DEBUG=False`), les cookies ne circuleront alors qu'en HTTPS.
 - [ ] `SECURE_SSL_REDIRECT` (W008) : Caddy reçoit le site en HTTP (`pinard.heuzef.com:80`), le HTTPS est terminé en amont. Activer ce réglage côté Django sans `SECURE_PROXY_SSL_HEADER` provoquerait une boucle de redirections : il faut d'abord identifier qui termine le HTTPS et laisser ce dernier rediriger HTTP → HTTPS, puis taire l'avertissement.
 - [ ] `SECURE_HSTS_SECONDS` (W004) : HSTS force le navigateur à n'utiliser que le HTTPS, et ce choix est difficile à annuler. À définir à un seul endroit (proxy ou Django), en commençant par une durée courte (1 heure) avant de l'allonger.
 

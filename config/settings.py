@@ -40,6 +40,12 @@ ALLOWED_HOSTS = [h for h in os.environ.get("DJANGO_ALLOWED_HOSTS", "").split(","
 # nécessaire en production car le HTTPS est terminé avant Django
 CSRF_TRUSTED_ORIGINS = [o for o in os.environ.get("DJANGO_CSRF_TRUSTED_ORIGINS", "").split(",") if o]
 
+# Cookies de session et CSRF marqués « Secure » en production : le navigateur
+# ne les envoie qu'en HTTPS. En local (DEBUG=True), le serveur de développement
+# est en HTTP : les activer empêcherait de se connecter à l'admin.
+SESSION_COOKIE_SECURE = not DEBUG
+CSRF_COOKIE_SECURE = not DEBUG
+
 
 # Application definition
 
