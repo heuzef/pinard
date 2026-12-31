@@ -1,8 +1,11 @@
 from django import forms
 from django.contrib import admin
 from django.core.exceptions import ValidationError
+from django.shortcuts import redirect
+from django.urls import reverse
 
-from .models import Bouteille, Mouvement
+from .forms import ReglagesGalerieForm
+from .models import Bouteille, Mouvement, ReglagesGalerie
 
 
 class MouvementFormSet(forms.BaseInlineFormSet):
@@ -85,6 +88,29 @@ class MouvementAdmin(admin.ModelAdmin):
         return False
 
     def has_change_permission(self, request, obj=None):
+        return False
+
+    def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(ReglagesGalerie)
+class ReglagesGalerieAdmin(admin.ModelAdmin):
+    form = ReglagesGalerieForm
+    # nouveau_mot_de_passe vient du formulaire, mot_de_passe_defini de la méthode ci-dessous
+    fields = ["mot_de_passe_actif", "nouveau_mot_de_passe", "mot_de_passe_defini"]
+    readonly_fields = ["mot_de_passe_defini"]
+
+    @admin.display(boolean=True, description="Mot de passe défini")
+    def mot_de_passe_defini(self, reglages):
+        return bool(reglages.mot_de_passe)
+
+    def changelist_view(self, request, extra_context=None):
+        # Pas de liste pour un singleton : on ouvre directement sa fiche
+        reglages = ReglagesGalerie.charger()
+        return redirect(reverse("admin:cave_reglagesgalerie_change", args=[reglages.pk]))
+
+    def has_add_permission(self, request):
         return False
 
     def has_delete_permission(self, request, obj=None):

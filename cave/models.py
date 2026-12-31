@@ -1,3 +1,4 @@
+from django.contrib.auth.hashers import check_password, make_password
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
@@ -136,3 +137,39 @@ class Mouvement(models.Model):
 
     def __str__(self):
         return f"{self.get_type_display()} de {self.quantite} – {self.bouteille}"
+
+
+class ReglagesGalerie(models.Model):
+    """Réglages de la galerie publique : une seule ligne en base (singleton).
+
+    Toujours y accéder par ReglagesGalerie.charger().
+    """
+
+    mot_de_passe_actif = models.BooleanField("protéger la galerie par un mot de passe", default=False)
+    # Haché par Django (algorithme, sel et empreinte), jamais en clair ; vide tant qu'aucun n'est défini
+    mot_de_passe = models.CharField("mot de passe (haché)", max_length=128, blank=True)
+
+    class Meta:
+        verbose_name = "réglages de la galerie"
+        verbose_name_plural = "réglages de la galerie"
+
+    def __str__(self):
+        return "Réglages de la galerie"
+
+    def save(self, *args, **kwargs):
+        # Singleton : toujours la ligne n° 1, un second enregistrement la met à jour
+        self.pk = 1
+        super().save(*args, **kwargs)
+
+    @classmethod
+    def charger(cls):
+        """Renvoie les réglages, créés avec les valeurs par défaut s'ils n'existent pas encore."""
+        reglages, _ = cls.objects.get_or_create(pk=1)
+        return reglages
+
+    def definir_mot_de_passe(self, mot_de_passe_clair):
+        self.mot_de_passe = make_password(mot_de_passe_clair)
+
+    def verifier_mot_de_passe(self, mot_de_passe_clair):
+        # check_password hache la saisie avec le même sel et compare les empreintes
+        return bool(self.mot_de_passe) and check_password(mot_de_passe_clair, self.mot_de_passe)

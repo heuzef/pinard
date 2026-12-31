@@ -49,3 +49,9 @@
   flex: 1;
   margin: 0;
 }
+
+/* Page du mot de passe : un encadré étroit et centré */
+.acces {
+  max-width: 24rem;
+  margin: 2rem auto;
+}

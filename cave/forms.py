@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Bouteille
+from .models import Bouteille, ReglagesGalerie
 
 # Tranches de prix : valeur dans l'URL -> (libellé, borne basse incluse, borne haute exclue).
 # None : pas de borne. Une bouteille à 20 € est donc dans « De 20 à 50 € ».
@@ -87,3 +87,43 @@ class FiltresGalerie(forms.Form):
             if haute is not None:
                 bouteilles = bouteilles.filter(prix__lt=haute)
         return bouteilles
+
+
+class AccesGalerieForm(forms.Form):
+    """Saisie du mot de passe de la galerie par un visiteur."""
+
+    # strip=False : les espaces font partie du mot de passe, on ne les retire pas
+    mot_de_passe = forms.CharField(label="Mot de passe", strip=False, widget=forms.PasswordInput)
+
+
+class ReglagesGalerieForm(forms.ModelForm):
+    """Formulaire de l'admin : le mot de passe se saisit en clair et n'est stocké que haché."""
+
+    nouveau_mot_de_passe = forms.CharField(
+        label="Nouveau mot de passe",
+        required=False,
+        strip=False,
+        # render_value=False : le champ est toujours vide à l'affichage
+        widget=forms.PasswordInput(render_value=False),
+        help_text="Laisser vide pour conserver le mot de passe actuel.",
+    )
+
+    class Meta:
+        model = ReglagesGalerie
+        # Le champ haché n'est jamais modifiable directement
+        fields = ["mot_de_passe_actif"]
+
+    def clean(self):
+        donnees = super().clean()
+        mot_de_passe_connu = bool(donnees.get("nouveau_mot_de_passe") or self.instance.mot_de_passe)
+        if donnees.get("mot_de_passe_actif") and not mot_de_passe_connu:
+            self.add_error("nouveau_mot_de_passe", "Définir un mot de passe pour activer la protection.")
+        return donnees
+
+    def save(self, commit=True):
+        reglages = super().save(commit=False)
+        if self.cleaned_data["nouveau_mot_de_passe"]:
+            reglages.definir_mot_de_passe(self.cleaned_data["nouveau_mot_de_passe"])
+        if commit:
+            reglages.save()
+        return reglages

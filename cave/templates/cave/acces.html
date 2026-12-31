@@ -1,0 +1,22 @@
+{% extends "cave/base.html" %}
+
+{% block titre %}Accès à la cave{% endblock %}
+
+{% block contenu %}
+<article class="acces">
+  <h1>Accès à la cave</h1>
+  <p>La galerie est protégée par un mot de passe.</p>
+  <form method="post">
+    {# Jeton anti-CSRF : obligatoire pour tout formulaire envoyé en POST #}
+    {% csrf_token %}
+    <input type="hidden" name="suivant" value="{{ suivant }}">
+    <label>
+      {{ formulaire.mot_de_passe.label }}
+      {# aria-invalid : Pico encadre le champ en rouge en cas d'erreur #}
+      <input type="password" name="mot_de_passe" required autofocus{% if formulaire.mot_de_passe.errors %} aria-invalid="true"{% endif %}>
+      {% if formulaire.mot_de_passe.errors %}<small>{{ formulaire.mot_de_passe.errors|join:" " }}</small>{% endif %}
+    </label>
+    <button type="submit">Entrer</button>
+  </form>
+</article>
+{% endblock %}

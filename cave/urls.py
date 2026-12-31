@@ -7,4 +7,5 @@ app_name = "cave"
 
 urlpatterns = [
     path("", views.galerie, name="galerie"),
+    path("acces/", views.acces, name="acces"),
 ]
