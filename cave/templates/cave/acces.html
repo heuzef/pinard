@@ -5,6 +5,9 @@
 {% block contenu %}
 <article class="acces">
   <h1>Accès à la cave</h1>
+  {% if bloque %}
+  <p>Trop de mots de passe incorrects. Réessayez dans une heure.</p>
+  {% else %}
   <p>La galerie est protégée par un mot de passe.</p>
   <form method="post">
     {# Jeton anti-CSRF : obligatoire pour tout formulaire envoyé en POST #}
@@ -18,5 +21,6 @@
     </label>
     <button type="submit">Entrer</button>
   </form>
+  {% endif %}
 </article>
 {% endblock %}

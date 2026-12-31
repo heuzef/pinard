@@ -173,3 +173,18 @@ class ReglagesGalerie(models.Model):
     def verifier_mot_de_passe(self, mot_de_passe_clair):
         # check_password hache la saisie avec le même sel et compare les empreintes
         return bool(self.mot_de_passe) and check_password(mot_de_passe_clair, self.mot_de_passe)
+
+
+class TentativeAcces(models.Model):
+    """Un mot de passe de galerie incorrect, pour limiter les essais par adresse IP."""
+
+    ip = models.GenericIPAddressField("adresse IP")
+    date = models.DateTimeField("date", default=timezone.now)
+
+    class Meta:
+        verbose_name = "tentative d'accès incorrecte"
+        verbose_name_plural = "tentatives d'accès incorrectes"
+        ordering = ["-date"]
+
+    def __str__(self):
+        return f"{self.ip} – {self.date:%d/%m/%Y %H:%M}"

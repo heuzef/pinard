@@ -1,16 +1,23 @@
 """Contrôle d'accès à la galerie quand elle est protégée par un mot de passe."""
 
+from datetime import timedelta
 from functools import wraps
 from urllib.parse import urlencode
 
 from django.shortcuts import redirect
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.crypto import salted_hmac
 
-from .models import ReglagesGalerie
+from .models import ReglagesGalerie, TentativeAcces
 
 # Clé sous laquelle la session mémorise l'accès
 CLE_SESSION = "acces_galerie"
+
+# Au-delà de TENTATIVES_MAX mots de passe incorrects en DUREE_BLOCAGE, une adresse IP
+# est bloquée ; chaque échec compte pendant DUREE_BLOCAGE puis expire (fenêtre glissante)
+TENTATIVES_MAX = 15
+DUREE_BLOCAGE = timedelta(hours=1)
 
 
 def empreinte(reglages):
@@ -51,3 +58,33 @@ def acces_galerie_requis(vue):
         return redirect(f"{reverse('cave:acces')}?{parametres}")
 
     return vue_protegee
+
+
+def adresse_ip(request):
+    """Adresse IP du visiteur.
+
+    En production, Caddy 1 (192.168.0.101) écrit l'IP réelle en tête de X-Forwarded-For,
+    et Caddy 2 lui fait confiance (trusted_proxies) : Django reçoit « IP du visiteur,
+    192.168.0.101 ». Gunicorn n'écoute que sur le réseau Docker : un visiteur ne peut
+    pas le joindre directement avec un en-tête falsifié.
+    En local, sans proxy, l'en-tête est absent : on prend l'adresse de connexion.
+    """
+    transmises = request.META.get("HTTP_X_FORWARDED_FOR", "")
+    if transmises:
+        return transmises.split(",")[0].strip()
+    return request.META.get("REMOTE_ADDR", "")
+
+
+def trop_de_tentatives(ip):
+    depuis = timezone.now() - DUREE_BLOCAGE
+    return TentativeAcces.objects.filter(ip=ip, date__gte=depuis).count() >= TENTATIVES_MAX
+
+
+def noter_echec(ip):
+    # Ménage au passage : les échecs expirés ne servent plus à rien
+    TentativeAcces.objects.filter(date__lt=timezone.now() - DUREE_BLOCAGE).delete()
+    TentativeAcces.objects.create(ip=ip)
+
+
+def effacer_echecs(ip):
+    TentativeAcces.objects.filter(ip=ip).delete()

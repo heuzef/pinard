@@ -5,7 +5,7 @@ from django.shortcuts import redirect
 from django.urls import reverse
 
 from .forms import ReglagesGalerieForm
-from .models import Bouteille, Mouvement, ReglagesGalerie
+from .models import Bouteille, Mouvement, ReglagesGalerie, TentativeAcces
 
 
 class MouvementFormSet(forms.BaseInlineFormSet):
@@ -114,4 +114,19 @@ class ReglagesGalerieAdmin(admin.ModelAdmin):
         return False
 
     def has_delete_permission(self, request, obj=None):
+        return False
+
+
+@admin.register(TentativeAcces)
+class TentativeAccesAdmin(admin.ModelAdmin):
+    """Mots de passe incorrects récents ; supprimer ceux d'une IP la débloque."""
+
+    list_display = ["ip", "date"]
+    list_filter = ["date"]
+    search_fields = ["ip"]
+
+    def has_add_permission(self, request):
+        return False
+
+    def has_change_permission(self, request, obj=None):
         return False
