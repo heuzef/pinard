@@ -3,6 +3,23 @@
 {% block contenu %}
 <h1>La cave</h1>
 
+{# Méthode GET : les filtres vont dans l'URL, la page filtrée peut être partagée #}
+<form method="get" class="filtres">
+  {% for champ in filtres %}
+  <label>
+    {{ champ.label }}
+    {{ champ }}
+    {% if champ.errors %}<small>{{ champ.errors|join:" " }}</small>{% endif %}
+  </label>
+  {% endfor %}
+  <div class="filtres-boutons">
+    <button type="submit">Filtrer</button>
+    <a href="{% url 'cave:galerie' %}" role="button" class="secondary outline">Réinitialiser</a>
+  </div>
+</form>
+
+<p>{{ bouteilles|length }} référence{{ bouteilles|length|pluralize }}</p>
+
 <div class="galerie">
   {% for bouteille in bouteilles %}
   <article>

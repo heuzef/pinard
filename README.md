@@ -68,7 +68,7 @@ Commandes utiles : `systemctl --user status pinard`, `journalctl --user -u pinar
 
 - [x] Projet Django initialisé
 - [x] Modèles `Bouteille` et `Mouvement` + admin
-- [ ] Galerie publique + filtres (catégorie, couleur, millésime, domaine, prix)
+- [x] Galerie publique + filtres (catégorie, couleur, millésime, domaine, prix)
 - [ ] Mot de passe galerie (`ReglagesGalerie`, 15 tentatives max)
 - [ ] Export PDF
 - [x] Déploiement Gunicorn + sauvegarde de la base avant déploiement

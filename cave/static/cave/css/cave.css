@@ -29,3 +29,23 @@
   object-fit: cover;
   border-radius: var(--pico-border-radius);
 }
+
+/* Filtres : une ligne de champs qui passe à la ligne sur les petits écrans */
+.filtres {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+  gap: 0 var(--pico-spacing);
+  align-items: end;
+}
+
+/* Boutons alignés sur les champs (même marge basse que les listes de Pico) */
+.filtres-boutons {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: var(--pico-spacing);
+}
+
+.filtres-boutons > * {
+  flex: 1;
+  margin: 0;
+}
